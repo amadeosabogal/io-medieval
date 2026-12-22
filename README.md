@@ -11,4 +11,4 @@ Modos: 1 contra 1, 4 jugadores y 8 jugadores (contra IA).
 
 ## Desplegar en Vercel
 
-Importa este repositorio y pon **Root Directory** = `web`. No necesita comando de build.
+Importa este repositorio y despliega: `vercel.json` ya indica que se publica la carpeta `web`.
