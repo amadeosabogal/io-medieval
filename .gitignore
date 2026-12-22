@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.vercel/
+.env*
+
+# Unity
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/Obj/
+unity/Build/
+unity/Builds/
+unity/UserSettings/
