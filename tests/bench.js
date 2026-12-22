@@ -1,4 +1,4 @@
-// uso: PRESET=tensa MODE=2|4|8 node bench.js   (SEEDS=101,202 elige semillas; CFG='{"hp":150}' prueba valores sin tocar el juego)
+// uso: PRESET=tensa MODE=2|4|8 node bench.js   (TM=1 equipos, MAP=0-3 mapa, SEEDS=101,202 elige semillas; CFG='{"hp":150}' prueba valores sin tocar el juego)
 const fs=require('fs');const {createCanvas,Image}=require('canvas');global.Image=Image;
 const src=fs.readFileSync(__dirname+'/../web/index.html','utf8').split('<script>')[1].split('</script>')[0];
 const noop=()=>{};
@@ -26,7 +26,7 @@ const seeds=(process.env.SEEDS||'101,202,303').split(',').map(Number);
 for(const seed of seeds){
   Math.random=mulberry(seed);
   _ai=-1;const g=boot(preset);
-  if(process.env.CFG)Object.assign(g.CFG,JSON.parse(process.env.CFG));g.setMode(mode);g.start();
+  if(process.env.CFG)Object.assign(g.CFG,JSON.parse(process.env.CFG));g.setMode(mode,+(process.env.TM||0));if(process.env.MAP)g.setMap(+process.env.MAP);g.start();
   const dt=1/30;let tCap=-1,n=0,tu=0,tr=0,nr=0,peakLead=0,peakMine=0,peakAny=0,sumMine=0,fr=0,t1=0,t2=0,t3=0;
   const cvsKey=null;
   const tick=[];
