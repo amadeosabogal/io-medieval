@@ -1,6 +1,6 @@
 // uso: PRESET=tensa MODE=2|4|8 node bench.js   (TM=1 equipos, MAP=0-3 mapa, SEEDS=101,202 elige semillas; CFG='{"hp":150}' prueba valores sin tocar el juego)
 const fs=require('fs');const {createCanvas,Image}=require('canvas');global.Image=Image;
-const src=fs.readFileSync(__dirname+'/../web/index.html','utf8').split('<script>')[1].split('</script>')[0];
+const src=fs.readFileSync(process.env.HTML||__dirname+'/../web/index.html','utf8').split('<script>')[1].split('</script>')[0];
 const noop=()=>{};
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function boot(preset){
