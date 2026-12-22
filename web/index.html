@@ -1369,8 +1369,16 @@ function render(dt){
   var hw=vw/2/z+90,hh=vh/2/z+90,x0=cam.x-hw,x1=cam.x+hw,y0=cam.y-hh,y1=cam.y+hh;
   ctx.fillStyle='#6fbf5a';ctx.fillRect(0,0,W,H);
   if(GRASSPAT){
-    if(!GRASSPAT._p){GRASSPAT._p=ctx.createPattern(GRASSPAT,'repeat');}
-    ctx.save();ctx.scale(0.75,0.75);ctx.fillStyle=GRASSPAT._p;ctx.fillRect(0,0,W/0.75,H/0.75);ctx.restore();
+    /* baldosas solo en lo visible: createPattern a pantalla completa bajaba el juego a ~16-36 FPS.
+       Los bordes se redondean a píxeles de pantalla para que no se vean uniones. */
+    var gw=GRASSPAT.width*0.75,gh=GRASSPAT.height*0.75,gk=dpr*z,gox=dpr*(vw/2-cam.x*z),goy=dpr*(vh/2-cam.y*z);
+    var ga0=Math.max(0,Math.floor(-gox/gk/gw)),ga1=Math.min(Math.ceil(W/gw),Math.ceil((cv.width-gox)/gk/gw)),gb0=Math.max(0,Math.floor(-goy/gk/gh)),gb1=Math.min(Math.ceil(H/gh),Math.ceil((cv.height-goy)/gk/gh));
+    ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.setTransform(1,0,0,1,0,0);
+    for(var gb=gb0;gb<gb1;gb++)for(var ga=ga0;ga<ga1;ga++){
+      var gx0=Math.round(gox+ga*gw*gk),gy0=Math.round(goy+gb*gh*gk);
+      ctx.drawImage(GRASSPAT,gx0,gy0,Math.round(gox+(ga+1)*gw*gk)-gx0,Math.round(goy+(gb+1)*gh*gk)-gy0);
+    }
+    ctx.restore();
   }
   var T=200,tx0=Math.max(0,Math.floor(x0/T)),tx1=Math.min(Math.ceil(W/T)-1,Math.floor(x1/T)),ty0=Math.max(0,Math.floor(y0/T)),ty1=Math.min(Math.ceil(H/T)-1,Math.floor(y1/T));
   ctx.fillStyle='#66b552';
