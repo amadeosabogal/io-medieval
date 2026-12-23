@@ -72,7 +72,16 @@ def cortar(n):
     m = {'W': W, 'H': H}
     for k in ('shL', 'shR', 'hipL', 'hipR', 'neck', 'fistL', 'fistR'): m[k] = [round(c[k][0] * W, 1), round(c[k][1] * H, 1)]
     return out, m
+# armas propias (raw/armas_razas.png): x inicial y final de cada una en la hoja; t = lleva color de equipo
+ARMAS = {'mazo': (14, 197, 0, 130), 'lanza_ogro': (256, 340, 1, 190), 'arco_ogro': (397, 561, 0, 130), 'escudo_ogro': (592, 932, 1, 60),
+         'espada_elfo': (959, 1073, 0, 120), 'arco_elfo': (1132, 1278, 0, 130), 'escudo_elfo': (1325, 1532, 1, 84)}
+def arma(n):
+    x0, x1, t, h = ARMAS[n]; im = Image.open(f'{D}/raw/armas_razas.png').crop((x0, 0, x1, 864))
+    im.putalpha(im.getchannel('A').point(lambda v: 0 if v < 60 else v)); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 90 else 0).getbbox())
+    w = round(im.width * h / im.height); im = im.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+    f = io.BytesIO(); im.quantize(96, method=Image.Quantize.FASTOCTREE).save(f, 'PNG', optimize=True)
+    return ['data:image/png;base64,' + base64.b64encode(f.getvalue()).decode(), w, h, t]
 if __name__ == '__main__':
-    r = {'ch': {}, 'm': {}}
+    r = {'ch': {}, 'm': {}, 'w': {n: arma(n) for n in ARMAS}}
     for n in CH: r['ch'][n], r['m'][n] = cortar(n)
     json.dump(r, open(f'{D}/razas.json', 'w'), separators=(',', ':')); print(os.path.getsize(f'{D}/razas.json') // 1024, 'KB')
