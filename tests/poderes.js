@@ -14,7 +14,7 @@ g.setMode(40);
 
 let mal=0;const eq=(n,v,q,tol=.02)=>{const ok=Math.abs(v-q)<=tol;if(!ok)mal++;console.log((ok?'OK  ':'MAL ')+n+': '+(+v).toFixed(2)+(ok?'':' (debía ser '+q+')'));};
 /* dos equipos frente a frente; z = raza del 6, w = raza del 7 */
-function prep(z,w){g.start();g.freeze(true);g.clearObs();g.villages.length=0;g.R6[6]=z;g.R6[7]=w;for(let i=g.units.length-1;i>=0;i--)if(g.units[i].k===0)g.units.splice(i,1);
+function prep(z,w){g.start();g.freeze(true);g.clearObs();g.villages.length=0;if(g.strs)g.strs.length=0;g.R6[6]=z;g.R6[7]=w;for(let i=g.units.length-1;i>=0;i--)if(g.units[i].k===0)g.units.splice(i,1);
   g.cmd.forEach((c,i)=>{c.x=c.tx=300+i*130;c.y=c.ty=5700;});const A=g.cmd[6],B=g.cmd[7];A.x=A.tx=2000;A.y=A.ty=2000;B.x=B.tx=2360;B.y=B.ty=2000;
   const a=g.mk(6,0,2200,2000,1),b=g.mk(7,0,2220,2000,1);a.face=a.ff=0;b.face=b.ff=Math.PI;a.am=b.am=a.dm=b.dm=1;a.hp=a.maxhp=b.hp=b.maxhp=1000;return{A,B,a,b};}
 const pega=(o,far)=>{const h=o.b.hp;o.a.st=far?2:1;g.land(o.a,o.b,20,g.FLK[g.flankOf(o.a,o.b)],0);return h-o.b.hp;};
